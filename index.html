@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MIS 期末考「非畫圖 60 分」極速刷題與記憶閃卡</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 48px; }
+
+    /* Top Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .icon-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .icon-btn.primary:hover { background: var(--primary-hover); color: #fff; }
+
+    /* KPI Dashboard */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-val.green { color: var(--success); }
+    .kpi-val.red { color: var(--danger); }
+    .kpi-val.blue { color: var(--primary); }
+    .kpi-val.amber { color: var(--warn); }
+
+    /* Global Progress Bar */
+    .prog-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .prog-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .prog-track { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); width: 0%; transition: width 0.3s ease; }
+
+    /* Filter Panel */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .pill-row:last-child { margin-bottom: 0; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--primary); }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill.danger-pill { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+    .pill.danger-pill.active { background: var(--danger); color: #fff; }
+    .pill.hot-pill { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+    .pill.hot-pill.active { background: var(--warn); color: #fff; }
+    .pill .cnt {
+      font-size: 11px; opacity: 0.85; padding: 0 5px; border-radius: 99px;
+      background: rgba(100, 116, 139, 0.16);
+    }
+    .pill.active .cnt { background: rgba(255, 255, 255, 0.24); }
+
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .mode-switch { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .mode-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700;
+      padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .toggles { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12.5px; }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; font-weight: 600; color: var(--text); }
+    .toggle-lbl input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Quiz Card */
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 18px 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .q-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .badge.s-tier { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+    .badge.a-tier { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+    .badge.b-tier { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .badge.done { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+
+    .q-stem {
+      font-size: 16.5px; font-weight: 700; line-height: 1.65; margin: 0 0 14px;
+      white-space: pre-line;
+    }
+
+    /* Options */
+    .opts { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%; text-align: left; border: 1.5px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 14.5px;
+      cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.14s;
+      line-height: 1.5;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--text); }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      flex-shrink: 0; width: 25px; height: 25px; border-radius: 7px; font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .opt-btn.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* Feedback / Memory Anchor */
+    .tip-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      border-left: 4px solid var(--primary); background: var(--primary-soft);
+      font-size: 13.5px; line-height: 1.6;
+    }
+    .tip-box.ok { border-left-color: var(--success); background: var(--success-soft); }
+    .tip-box.bad { border-left-color: var(--danger); background: var(--danger-soft); }
+    .tip-title { font-weight: 800; margin-bottom: 4px; font-size: 14px; }
+
+    /* Flashcard reveal box */
+    .flash-trigger {
+      margin-top: 14px; padding: 14px; border-radius: 12px; border: 1.5px dashed var(--primary);
+      background: var(--primary-soft); text-align: center; font-weight: 700; font-size: 14px;
+      color: var(--primary); cursor: pointer;
+    }
+    .flash-rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .rate-btn {
+      padding: 11px 14px; border-radius: 11px; border: 1.5px solid var(--border);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .rate-btn.fuzzy { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+    .rate-btn.master { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+
+    /* Nav Footer inside card */
+    .q-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .nav-group { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 8px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    /* Collapsible Answer Sheet Grid */
+    .sheet-head {
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      font-size: 13.5px; font-weight: 700; user-select: none;
+    }
+    .sheet-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px; margin-top: 10px;
+    }
+    .sheet-grid.hidden { display: none; }
+    .sheet-item {
+      height: 34px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .sheet-item.mastered { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .sheet-item.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .sheet-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); font-weight: 900; }
+
+    /* Shortcuts hint */
+    .kbd-hint { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+    kbd {
+      display: inline-block; padding: 1px 5px; font-size: 11px; font-family: monospace;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px; color: var(--text);
+    }
+
+    /* Modals */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 999;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 760px; max-height: 86vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 15.5px; font-weight: 800;
+    }
+    .modal-body { padding: 14px 18px; overflow-y: auto; font-size: 13.5px; line-height: 1.65; }
+    .cheat-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12.5px; }
+    .cheat-table th, .cheat-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+    .cheat-table th { background: var(--surface-2); font-weight: 800; }
+    .cheat-sec { font-weight: 800; font-size: 14px; margin: 12px 0 6px; color: var(--primary); }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .brand h1 { font-size: 17px; }
+      .q-stem { font-size: 15.5px; }
+      .opt-btn { font-size: 14px; padding: 11px 12px; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>📘 MIS 期末考「非畫圖 60 分」極速刷題站</h1>
+        <p>離線零依賴・選擇 40 分＋判斷 20 分全覆蓋・標註老師強調等級（S / A / B 級）</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn primary" id="btn-cheat">🗺️ 考前 5 分鐘速覽卡</button>
+        <button class="icon-btn" id="btn-data">💾 進度備份/重置</button>
+        <button class="icon-btn" id="btn-theme">🌙 深色</button>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">✅ 已熟記題數</div><div class="kpi-val green" id="kpi-mastered">0 / 0</div></div>
+      <div class="kpi"><div class="kpi-label">🔴 錯題/模糊池</div><div class="kpi-val red" id="kpi-focus">0</div></div>
+      <div class="kpi"><div class="kpi-label">📊 累計正確率</div><div class="kpi-val blue" id="kpi-acc">--%</div></div>
+      <div class="kpi"><div class="kpi-label">🔥 當前連對數</div><div class="kpi-val amber" id="kpi-streak">0</div></div>
+    </div>
+
+    <!-- Global Progress Bar -->
+    <div class="prog-card">
+      <div class="prog-head">
+        <span>全局熟記進度</span>
+        <span id="prog-text">0.0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+
+    <!-- Filters & Controls -->
+    <div class="panel">
+      <div class="pill-row" id="scope-pills"></div>
+      <div class="pill-row" id="type-pills"></div>
+      <div class="controls-bar">
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="quiz">✍️ 刷題模式</button>
+          <button class="mode-btn" data-mode="flash">🧠 記憶閃卡</button>
+        </div>
+        <div class="toggles">
+          <label class="toggle-lbl"><input type="checkbox" id="chk-shuf-q" />打亂題序</label>
+          <label class="toggle-lbl"><input type="checkbox" id="chk-shuf-opt" checked />打亂選項</label>
+          <label class="toggle-lbl"><input type="checkbox" id="chk-auto-next" checked />答對自動下一題</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Question Card -->
+    <div class="q-card" id="q-card"></div>
+
+    <!-- Collapsible Answer Sheet -->
+    <div class="panel">
+      <div class="sheet-head" id="sheet-toggle">
+        <span id="sheet-title">🧭 答題卡網格（點擊展開/收合）</span>
+        <span id="sheet-arrow">▼</span>
+      </div>
+      <div class="sheet-grid hidden" id="sheet-grid"></div>
+    </div>
+
+    <div class="kbd-hint">
+      ⌨️ 快捷鍵：<kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 或 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 選答案 ·
+      <kbd>Enter</kbd> 提交/下一題 · <kbd>Space</kbd> 閃卡翻面 · <kbd>←</kbd><kbd>→</kbd> 切題 · <kbd>Esc</kbd> 關彈窗
+    </div>
+  </div>
+
+  <!-- Cheat Sheet Modal -->
+  <div class="modal-mask" id="modal-cheat">
+    <div class="modal">
+      <div class="modal-hdr">
+        <span>🗺️ MIS 期末考「考前 5 分鐘一頁速覽卡」（非畫圖 60 分）</span>
+        <button class="icon-btn" onclick="closeModals()">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="cheat-sec">🔥 一、老師考前原話明示 & 特補 S 級必考 4 大核心</div>
+        <table class="cheat-table">
+          <tr><th>考點</th><th>考場一秒秒殺口訣</th></tr>
+          <tr><td><b>第 3 章｜決策三分類</b><br>（原話明示必考選擇！）</td><td><b>結構化（傳統 MIS・效率・數據驅動）</b>：成本核算、固定資產折舊、工資、補貨點。<br><b>半結構化（DSS・有效性・模型＋數據雙驅動）</b>：廠址選擇、投資組合、市場營銷方案、年度產銷計劃、廣告預算。<br><b>非結構化（管理者直覺）</b>：長期戰略、新行業投資、危機公關、高層任免。<br><b>DSS 三部件</b>：數據庫（DB+DBMS）＋ <b>模型庫（MB+MBMS）</b>＋ 會話接口（DGMS）。</td></tr>
+          <tr><td><b>電商第 2 章｜IBM 生命週期</b><br>（🆕 考前特補！）</td><td>傳統只有「建造＋運行」；IBM 多出<b>「一頭一尾」</b>且循環往復：<br>① <b>轉換核心商務邏輯（頭）</b> → ② 建造新信息系統 → ③ 運行安全環境 → ④ <b>利用知識和信息（尾，信息管理→知識管理）</b>。</td></tr>
+          <tr><td><b>面向對象｜UML 6 圖與箭頭</b><br>（出題非常靈活！）</td><td><b>不考黑名單</b>：狀態圖、協作圖！<b>UML 三不是</b>：不是程式語言、不是工具、不是過程。<br><b>選圖</b>：構件圖＝軟體模組代碼；部署圖＝硬體伺服器；活動圖＝<b>活動→活動</b>（泳道/並行）；時序圖＝<b>對象→對象</b>（時間順序/找方法）。<br><b>箭頭防反</b>：<code>include</code>（必做）<b>主指從</b>；<code>extend</code>（可選）<b>從指主</b>；實現用例<b>虛指實</b>；Actor 箭頭＝<b>誰發起交互</b>（非信息流向！）。<br><b>菱形＆類</b>：空心菱形◇＝普通聚合（可獨立）；實心菱形◆＝組合（共存亡）；類 3 部分、對象 2 部分（無操作！）。</td></tr>
+          <tr><td><b>第 6 章｜系統分析全重點</b><br>（全章重點・數據字典！）</td><td>任務＝解決 <b>What</b>、建邏輯模型；詳細調查最好方法＝<b>直接參加業務實踐</b>。<br><b>DFD 紅線</b>：嚴禁 S-S、D-D、S-D 直連（必過 P）；數據守恆；父子平衡；同圖處理≤9個。<br><b>數據字典 DD</b>：DFD＋DD＝完整邏輯模型；處理過程<b>只寫最底層</b>！<br><b>動態三屬性</b>：固定值→主文件（姓名）；固定個體變動→周轉文件（月電費）；隨機變動→處理文件（病事假）。<br><b>可讀性（高→低）</b>：<b>判斷樹 ＞ 結構式語言 ＞ 判斷表</b>（表最能查遺漏矛盾！）。</td></tr>
+        </table>
+
+        <div class="cheat-sec">⭐ 二、老師反覆強調 A 級大戶（第 5 / 7 / 8 章 ＋ RUP 建表）</div>
+        <table class="cheat-table">
+          <tr><th>章節考點</th><th>防踩坑口訣</th></tr>
+          <tr><td><b>第 5 章 BSP & U/C 矩陣</b></td><td><b>CSB</b>：CSF（企業目標）→ SST（系統目標）→ BSP（總體結構）。<br>第 3 步用「資源生命週期：<b>需求→獲取→經營管理→回收或分配</b>」＋過程/組織矩陣（●主要負責、×主要涉及、/有涉及）；第 4 步用 IPO 圖。<br><b>U/C 三檢驗</b>：<b>一致性（每列唯一 1 個 C！）</b>、完備性、無冗餘；C 沿主對角線框子系統，<b>框外 U＝子系統間數據流</b>！</td></tr>
+          <tr><td><b>第 7 章代碼與模組設計</b></td><td><b>分類法</b>：線分類（樹狀：層次好彈性差）vs 面分類（平行組配：彈性大難記）。<br><b>模 11 校驗位</b>：算術(6,5,4,3,2)、幾何(32,16,8,4,2)、質數(17,13,7,5,3)，<b>餘 10 作 0</b>！<br><b>低耦合高聚合</b>：耦合「<b>數控公內</b>」（數據最優、內容嚴禁）；聚合「<b>功順通，過時邏偶</b>」（功能最優、初始化屬時間聚合）。<br><b>調用鐵律</b>：空心圓＝數據、實心圓＝控制；<b>嚴禁同層互調與越層調用</b>；<b>扇入越大越好</b>；判斷影響範圍 ⊆ 控制範圍！</td></tr>
+          <tr><td><b>第 8 章測試・切換・維護</b></td><td><b>測試</b>：佔開發一半工作量；<b>程序員不測自己程序</b>；非法輸入必測；黑盒（等價類/邊值/因果/猜錯）、白盒（邏輯覆蓋）；四階段（模組→組裝→系統→驗收安裝）。<br><b>三種切換圖</b>：直接（最省、風險最大）、並行（可對比最穩、<b>雙倍費用</b>）、分段（大型複雜系統、有<b>新老接口問題</b>）。<br><b>維護佔比</b>：<b>完善性最高（50–66%）</b>、適應性（18–25%）、正確性（17–21%）、<b>預防性最低（4%）</b>。</td></tr>
+          <tr><td><b>RUP 實現用例與建表</b></td><td><b>不同角色（會員發表 vs 管理員審核）必拆實現用例</b>；同基本用例下多個實現用例<b>控制類可共用（類少方法多），也可獨立（類多方法少）</b>！遊客只能註冊不能登錄；拆實體類須重畫時序圖。<br><b>關係建表</b>：<b>1:N 把 1 方主鍵放進 N 方作外鍵</b>；<b>M:N 必建中間關聯表</b>；1:1 任一方放或合表。</td></tr>
+        </table>
+
+        <div class="cheat-sec">📌 三、第 1–4 章 B 級板書別放過</div>
+        <p>• <b>為何從財務開始</b>：高度結構化、數據量大手工易錯、經營核心回報快。<br>
+        • <b>C/S vs B/S ＋ SaaS</b>：C/S 維護貴但響應快/內網安全高；B/S 零維護跨平台但<b>伺服器負載重</b>；<b>SaaS（Software as a Service）</b>按需訂閱適合中小企業（Salesforce）。<br>
+        • <b>信息層次（戰略 → 作業）</b>：來源外→內、壽命長→短、保密高→低、加工不固定→固定、精度低→高、使用頻率低→高；同數據對不同人價值不同。<br>
+        • <b>MRP 四階段</b>：MRP（MPS+BOM+庫存，開環）→ 閉環 MRP（＋CRP）→ MRP II（＋財務，物流=資金流，侷限偏內部）→ ERP（＋供應鏈）。<br>
+        • <b>開發模型</b>：瀑布 ↔ 結構化（<b>自頂向下</b>，需求明確穩定大系統）；螺旋/蛛網 ↔ 原型法（最便溝通、易偏離目標，需求不明確小系統）；OO（<b>自底向上</b>）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data / Backup Modal -->
+  <div class="modal-mask" id="modal-data">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-hdr">
+        <span>💾 學習進度管理與跨設備遷移</span>
+        <button class="icon-btn" onclick="closeModals()">✕ 關閉</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:10px;">
+        <p style="margin:0; color:var(--muted);">所有答題記錄、熟記狀態與 🔴 錯題/模糊池皆自動保存在本機瀏覽器 <code>localStorage</code> 中。</p>
+        <button class="btn primary" id="btn-export">📤 導出進度 JSON 檔案</button>
+        <label class="btn" style="text-align:center;">
+          📥 導入進度 JSON 檔案
+          <input type="file" id="file-import" accept=".json" style="display:none;" />
+        </label>
+        <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;" />
+        <button class="btn" id="btn-reset-default">🔄 重置進度（保留預設 🔴 錯題/弱點重點題）</button>
+        <button class="btn danger" id="btn-reset-all">🗑️ 徹底清空全部記錄（含錯題池）</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Unique storage key for MIS Final Exam
+    const STORAGE_KEY = "exam_quiz_mis_final_v1";
+
+    // 2. Chapters
+    const CHAPTERS = [{"id": 1, "name": "第1章 引言與架構 📌"}, {"id": 2, "name": "第2章 信息與知識 📌"}, {"id": 3, "name": "第3章 MRP與決策 🔥"}, {"id": 4, "name": "第4章 開發方法 📌"}, {"id": 5, "name": "第5章 系統規劃BSP ⭐"}, {"id": 6, "name": "第6章 系統分析全重點 🔥"}, {"id": 7, "name": "第7章 代碼與模組 ⭐"}, {"id": 8, "name": "第8章 實施切換維護 ⭐"}, {"id": 9, "name": "第9章 面向對象/IBM/UML 🔥"}, {"id": 10, "name": "全真60分模擬卷(30題) 🏆"}];
+
+    // 3. Preloaded focus/fuzzy IDs (user's missed/guessed/Ch6 weak spots)
+    const INITIAL_FOCUS_IDS = ["c6-1", "c6-2", "c6-3", "c6-4", "c6-5", "c6-6", "c6-7", "c5-4", "c5-5", "c6-8", "c6-9", "c6-10", "c7-1", "c7-3", "c7-4", "c7-7", "c7-8", "c7-9", "c9-7", "c9-11", "c9-14", "c5-6", "c7-11", "c7-12", "c9-17", "c9-18", "c9-19", "c6-11"];
+
+    // 4. Full Question Bank
+    const QUESTIONS = [{"id": "c1-1", "ch": 1, "no": 1, "tag": "📌B級・第1章", "type": "single", "q": "關於管理信息系統（MIS）的定義與特徵，下列敘述何者【錯誤】？", "opts": ["MIS 是以人為主導、利用軟硬體與網路設備的集成化人機系統", "MIS 具有統一的數據庫，並運用數學模型輔助決策", "企業 MIS 最早從「財務」開始發展，因為財務業務高度結構化且手工易錯", "MIS 是完全不需要人工參與的全自動生產控制系統"], "ans": ["D"], "tip": "MIS 五大特徵第一條就是「以人為主導的人機系統」，並非無人全自動系統。"}, {"id": "c1-2", "ch": 1, "no": 2, "tag": "📌B級・第1章", "type": "single", "q": "在 MIS 金字塔概念結構（以超市為例）中，從最底層「業務處理」到最頂層「戰略計劃」（自下而上），下列變化趨勢何者正確？", "opts": ["人員數量遞增、原始數據量遞增、結構化程度遞增", "人員數量遞減、原始數據量遞減、結構化程度遞減，管理權限遞增", "原始數據量遞增、信息綜合度遞減、管理權限遞增", "人員數量遞減、問題結構化程度遞增、信息綜合度遞減"], "ans": ["B"], "tip": "金字塔越往上人越少、原始數據逐層匯總變少、問題越非結構化，而管理權限與信息綜合度越高。"}, {"id": "c1-3", "ch": 1, "no": 3, "tag": "📌B級・第1章", "type": "single", "q": "比較 C/S 與 B/S 兩種系統硬體架構，下列敘述何者【正確】？", "opts": ["C/S 架構客戶端只需瀏覽器，升級維護成本極低", "B/S 架構跨平台且不受地域限制，但伺服器負載較重、公網安全挑戰較大", "B/S 架構客戶端分擔大量運算，因此伺服器壓力比 C/S 小", "C/S 架構暴露於公網，安全性遠低於 B/S 架構"], "ans": ["B"], "tip": "B/S 客戶端零維護、跨平台，但伺服器負載重；C/S 每台要裝專用軟體維護貴，但響應快、內網安全性高。"}, {"id": "c1-4", "ch": 1, "no": 4, "tag": "📌B級・第1章", "type": "single", "q": "關於系統建設方式與 SaaS 模式，下列敘述何者【錯誤】？", "opts": ["系統建設三大方式為開發、購買與租用，其中「開發」包含自主、合作與外包三子類", "SaaS 全稱為 Software as a Service，本質是按需訂閱服務而非買斷產品", "SaaS 模式免自建機房與 IT 團隊，特別適合中小企業，典型案例如 Salesforce", "購買商品化軟體的最大優點是高度貼合企業獨特個性化業務流程"], "ans": ["D"], "tip": "購買商品化軟體的優點是上線快、成熟穩定，缺點正是「個性化差」，難以貼合特殊流程！"}, {"id": "c2-1", "ch": 2, "no": 1, "tag": "📌B級・第2章", "type": "single", "q": "老師課堂舉「開車看到儀表板 120、限速牌 80 → 得知已超速 → 知道超速會被罰且危險應減速」的例子，依序對應哪三個概念？", "opts": ["信息 → 數據 → 知識", "數據 → 知識 → 信息", "數據 → 信息 → 知識", "知識 → 信息 → 數據"], "ans": ["C"], "tip": "原始數字（數據）→ 加工賦予意義並消除不確定性（信息）→ 提煉規律指導行動（知識）。"}, {"id": "c2-2", "ch": 2, "no": 2, "tag": "📌B級・第2章", "type": "single", "q": "在管理信息的層次性中，下列哪一組特徵最符合【戰略層】信息？", "opts": ["來源外部為主、壽命長、精度低（概略）、保密要求高、使用頻率低", "來源內部為主、壽命短、精度高（明細）、保密要求低、使用頻率高", "來源外部為主、壽命短、精度高、加工方法固定", "來源內外兼顧、壽命長、精度最高、使用頻率最高"], "ans": ["A"], "tip": "戰略層給高層看大方向：外部為主、壽命長、概略（精度低）、加工方法不固定、保密高、使用頻率低。"}, {"id": "c3-1", "ch": 3, "no": 1, "tag": "📌B級・第3章", "type": "single", "q": "下列關於 MRP 發展四個階段的敘述，何者【正確】？", "opts": ["初代 MRP 已完整考慮車間產能限制並具備回饋閉環", "閉環 MRP 開始整合財務會計系統，實現物流與資金流統一", "MRP II 的核心邏輯整合了生產與財務，但其侷限是偏重企業內部、戰略與市場決策弱", "ERP 僅解決訂貨點法不足，只關注單一車間的物料清單（BOM）"], "ans": ["C"], "tip": "初代 MRP 開環不看產能；閉環 MRP 加 CRP；MRP II 整合財務但偏重內部；ERP 擴展至內外部供應鏈。"}, {"id": "c3-2", "ch": 3, "no": 2, "tag": "🔥S級・第3章", "type": "single", "q": "下列四項企業管理問題中，哪兩項分別屬於【結構化決策】與【半結構化決策】？\n① 產品成本核算與固定資產折舊  ② 市場營銷方案制定與投資組合選擇  ③ 企業長期跨行戰略制定與突發危機公關", "opts": ["①、②", "②、③", "①、③", "③、①"], "ans": ["A"], "tip": "老師原話明示必考！① 有固定算法＝結構化；② 模型算一半＋人權衡一半＝半結構化（DSS）；③ 史無前例靠經驗＝非結構化。"}, {"id": "c3-3", "ch": 3, "no": 3, "tag": "🔥S級・第3章", "type": "single", "q": "與傳統 MIS 相比，決策支持系統（DSS）獨具特色的核心部件以及追求目標分別是？", "opts": ["數據庫系統（DB+DBMS）；追求作業效率", "模型庫及其管理系統（MB+MBMS）；追求決策有效性", "代碼生成系統；追求系統自動化", "業務流程圖工具；追求報表標準化"], "ans": ["B"], "tip": "DSS 三部件＝DB+DBMS、MB+MBMS（模型庫最大特色）、DGMS（會話接口）；MIS 追效率，DSS 追有效性。"}, {"id": "c4-1", "ch": 4, "no": 1, "tag": "📌B級・第4章", "type": "single", "q": "關於結構化方法、原型法與面向對象（OO）方法，下列敘述何者【錯誤】？", "opts": ["瀑布模型對應結構化方法，其五大階段為規劃、分析、設計、實施、運行維護", "螺旋模型（蛛網模型）對應原型法，最便於用戶與開發者溝通，適合需求不明確的小型系統", "結構化方法開發週期短、靈活性極強，最適合需求頻繁變動的小型系統", "面向對象方法屬於自底向上開發，重用性高，但用於大型系統可能導致結構失調"], "ans": ["C"], "tip": "結構化方法的缺點正是「開發週期長、靈活性與適應性差」，適合需求明確、相對穩定的較大型系統！"}, {"id": "c1-5", "ch": 1, "no": 5, "tag": "📌B級・第1章", "type": "tf", "q": "SaaS 模式的全稱是 System as a Service，適合希望一次性買斷並自建機房的大型企業。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！全稱是 Software as a Service（軟體即服務），本質是按需訂閱服務，免自建機房，特別適合中小企業。"}, {"id": "c2-3", "ch": 2, "no": 3, "tag": "📌B級・第2章", "type": "tf", "q": "從作業層到戰略層（自下而上），信息的加工方法由「固定」變為「不固定」，保密要求由「低」變為「高」。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！注意這題考「自下而上」：作業層（固定、低保密）→ 戰略層（不固定、高保密），方向完全正確！"}, {"id": "c3-4", "ch": 3, "no": 4, "tag": "📌B級・第3章", "type": "tf", "q": "基層業務處理系統（TPS）中，銀行 ATM 提款與線上訂票適合採用「批處理」，而月底統一發薪適合採用「實時處理」。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！說反了！ATM 與訂票需要立刻更新庫存／餘額（實時處理）；月底集中算薪適合批處理。"}, {"id": "c3-5", "ch": 3, "no": 5, "tag": "🔥S級・第3章", "type": "tf", "q": "傳統 MIS 與 DSS 之間毫無關係，DSS 經過反覆使用明確後的決策模式也不可能轉入 MIS。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！MIS 是 DSS 的基礎並提供回饋；DSS 經反覆使用結構化後的模式可逐步轉入 MIS。"}, {"id": "c4-2", "ch": 4, "no": 2, "tag": "📌B級・第4章", "type": "tf", "q": "原型法雖然最便於溝通，但缺點是不易控制管理、需自動化開發工具，且反覆修改容易偏離原定目標。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！完全符合課件對原型法缺點的標準描述。"}, {"id": "c5-1", "ch": 5, "no": 1, "tag": "⭐A級・第5章", "type": "single", "q": "在系統規劃的「CSB」三大方法配合中，CSF、SST、BSP 依序解決的核心問題是？", "opts": ["定企業目標（關鍵成功因素）→ 轉化為系統目標 → 確定系統總體結構與數據規劃", "劃分子系統 → 編寫代碼 → 進行系統測試", "畫數據流程圖 → 寫數據字典 → 設計物理數據庫", "系統切換 → 數據準備 → 人員培訓"], "ans": ["A"], "tip": "CSB 配合順序：CSF（關鍵成功因素法）定企業目標 → SST（戰略集合轉移法）轉系統目標 → BSP 定系統總體結構。"}, {"id": "c5-2", "ch": 5, "no": 2, "tag": "⭐A級・第5章", "type": "single", "q": "在 BSP 方法第 3 步「定義業務過程」時，識別業務過程依據的「資源生命週期四階段」正確順序為？", "opts": ["規劃 → 分析 → 設計 → 實施", "需求 → 獲取 → 經營管理 → 回收或分配", "輸入 → 處理 → 存儲 → 輸出", "初始 → 細化 → 構造 → 移交"], "ans": ["B"], "tip": "BSP 資源生命週期四階段＝需求 → 獲取 → 經營管理 → 回收或分配（工具：過程／組織矩陣）。"}, {"id": "c5-3", "ch": 5, "no": 3, "tag": "⭐A級・第5章", "type": "single", "q": "關於 BSP 方法第 4–6 步，下列敘述何者【錯誤】？", "opts": ["第 4 步「定義數據類」可利用 IPO（輸入-過程-輸出）圖法從業務過程歸納", "U/C 矩陣中，C 代表產生該數據類（Create），U 代表使用該數據類（Use）", "U/C 矩陣劃分子系統時，應調整行列使所有 C 盡量集中在主對角線附近", "劃分完子系統後，落在子系統方框之外的 U 代表冗餘錯誤，必須全部刪除"], "ans": ["D"], "tip": "框外 U 不是錯誤！從對應 C 畫箭頭指向框外 U，代表「子系統之間的數據流／數據交換關係」！"}, {"id": "c6-1", "ch": 6, "no": 1, "tag": "🔥S級・第6章", "type": "single", "q": "關於系統分析階段的核心任務與工作原則，下列何者【正確】？", "opts": ["系統分析解決「怎麼做（How）」，建立新系統的物理模型", "系統分析解決「做什麼（What）」，強調自頂向下與邏輯結構而非物理實現", "系統詳細調查六法中，「發調查表」是了解當前系統最好的方法", "系統分析必須盡量保留現實手工部門的每一道紙本簽核步驟"], "ans": ["B"], "tip": "分析＝What＋邏輯模型（設計才是 How＋物理模型）；詳細調查最好方法是「直接參加業務實踐」！"}, {"id": "c6-2", "ch": 6, "no": 2, "tag": "🔥S級・第6章", "type": "single", "q": "下列哪一組「數據動態特徵屬性 → 對應文件類型 → 實例」的配對完全【正確】？", "opts": ["固定值屬性 → 周轉文件 → 每月電費扣款", "固定個體變動屬性 → 主文件 → 職工姓名與基本工資", "隨機變動屬性 → 處理文件 → 病事假扣款", "固定個體變動屬性 → 處理文件 → 職工姓名"], "ans": ["C"], "tip": "固定值→主文件（姓名/基本工資）；固定個體變動→周轉文件（每月電費扣款）；隨機變動→處理文件（病事假扣款）！"}, {"id": "c6-3", "ch": 6, "no": 3, "tag": "🔥S級・第6章", "type": "single", "q": "在數據流程圖（DFD）的標準符號與代號中，下列哪一項的連線方式是【合法】的？", "opts": ["外部實體 S 直接連向外部實體 S", "外部實體 S 直接寫入數據存儲 D", "數據存儲 D1 直接流向數據存儲 D2", "外部實體 S 透過數據流 F 進入處理 P，再由處理 P 寫入數據存儲 D"], "ans": ["D"], "tip": "DFD 紅線：每個數據流至少有一端必須連接到處理 P！S-S、D-D、S-D 嚴禁直接相連。"}, {"id": "c6-4", "ch": 6, "no": 4, "tag": "🔥S級・第6章", "type": "single", "q": "關於數據流程圖（DFD）的繪製原則，下列何者【錯誤】？", "opts": ["每個處理 P 必須既有輸入數據流又有輸出數據流（數據守恆，無黑洞、無奇蹟）", "每個數據存儲 D 不可只讀不寫，也不可只寫不讀", "父圖與子圖必須保持平衡，輸入輸出數據流須一致", "為節省紙張，同一幅 DFD 應盡量畫出 20 個以上的處理以一次看完"], "ans": ["D"], "tip": "課件常規原則：同一幅 DFD 包含的處理一般【不超過 9 個】（7±2），複雜系統應自頂向下逐層分解（可分 7–8 層）。"}, {"id": "c6-5", "ch": 6, "no": 5, "tag": "🔥S級・第6章", "type": "single", "q": "老師原話點名必考「數據字典（DD）」。關於數據字典的敘述，下列何者【正確】？", "opts": ["數據字典與數據流程圖（DFD）共同構成系統完整的邏輯模型", "數據字典中最小不可再分的單位是「數據存儲」", "數據字典的「處理過程」應把頂層到最底層的所有處理都重複說明一遍", "數據字典不包含對外部實體與數據流來源／去向的說明"], "ans": ["A"], "tip": "B 錯（最小單位是數據元素）；C 錯（僅對最底層處理說明！）；D 錯（DD 六大組成含數據流來源去向與外部實體）。"}, {"id": "c6-6", "ch": 6, "no": 6, "tag": "🔥S級・第6章", "type": "single", "q": "表達基本加工處理邏輯的三種工具（判斷樹、判斷表、結構式語言）中，下列敘述何者【錯誤】？", "opts": ["可讀性由高到低排序為：判斷樹 ＞ 結構式語言 ＞ 判斷表", "結構式語言只允許順序、判斷、循環三種基本邏輯結構，適合條件單一取值少的情況", "判斷表的最大優點是條件複雜時能檢查出規則的遺漏或矛盾", "判斷表化簡時，只要兩列條件相同即使對應行動完全不同也可直接合併"], "ans": ["D"], "tip": "判斷表化簡前提必須是【在相同行動下】，某條件涵蓋其全部取值且其餘條件完全相同，才可標「—」合併！"}, {"id": "c6-7", "ch": 6, "no": 7, "tag": "🔥S級・第6章", "type": "single", "q": "在業務流程圖（BFD）審查與數據庫邏輯設計中，下列敘述何者【正確】？", "opts": ["業務流程圖允許存在無輸入或無輸出的孤立業務活動", "單據複印多份分發到多個部門時，可使用「表格分配圖」表示", "數據庫概念設計主要規範化為三範式（3NF），邏輯設計才畫 E-R 圖", "主題數據庫中，二級表用於記錄靜態且單值的主體基本信息"], "ans": ["B"], "tip": "A 錯（嚴禁孤立活動）；C 錯（說反了！概念設計＝E-R 圖，邏輯設計＝規範化為 3NF）；D 錯（一級表記基本信息，二級表記派生/關聯信息）。"}, {"id": "c5-4", "ch": 5, "no": 4, "tag": "⭐A級・第5章", "type": "tf", "q": "U/C 矩陣的三項正確性檢驗為完備性、一致性與無冗餘性，其中「一致性」要求每一列（每個數據類）只能有一個 C。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！每列唯一一個 C 確保數據來源唯一、避免冗餘衝突；完備性要求每列至少一個 C 和一個 U。"}, {"id": "c5-5", "ch": 5, "no": 5, "tag": "⭐A級・第5章", "type": "tf", "q": "BSP 第 3 步的「過程／組織矩陣」中，符號 ● 代表主要負責、× 代表主要涉及、/ 代表有涉及。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！這是課件原圖標準符號定義。"}, {"id": "c6-8", "ch": 6, "no": 8, "tag": "🔥S級・第6章", "type": "tf", "q": "系統詳細調查中，「開調查會」適合對系統進行定性調查，而「直接參加業務實踐」是了解當前系統最好的方法。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！完全符合 MIS 第 6 章課件原話。"}, {"id": "c6-9", "ch": 6, "no": 9, "tag": "🔥S級・第6章", "type": "tf", "q": "數據的「靜態特徵」包含固定值屬性、固定個體變動屬性與隨機變動屬性。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！那三種是數據的「動態特徵」！靜態特徵是指數據類型、精度字長、合理取值範圍、發生的業務量。"}, {"id": "c6-10", "ch": 6, "no": 10, "tag": "🔥S級・第6章", "type": "tf", "q": "因為判斷表最直觀易讀，所以可讀性排名為：判斷表 ＞ 判斷樹 ＞ 結構式語言。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！考場最愛考反！可讀性是：判斷樹 ＞ 結構式語言 ＞ 判斷表！"}, {"id": "c7-1", "ch": 7, "no": 1, "tag": "⭐A級・第7章", "type": "single", "q": "系統設計階段的核心任務是將邏輯模型轉化為物理模型，解決「怎麼做（How）」。關於「線分類法」與「面分類法」，下列何者正確？", "opts": ["線分類法按平行獨立維度組配，結構彈性大但難直觀記憶", "面分類法逐級展開（如省→市→區），層次好但結構彈性差", "線分類法層次清晰但結構彈性差（如行政區劃）；面分類法彈性大易增改（如服裝材質×男女×款式）", "兩者皆屬於無邏輯順序碼"], "ans": ["C"], "tip": "線分類＝樹狀層級（層次好、彈性差）；面分類＝平行獨立面組配（彈性大、不易直觀記）。"}, {"id": "c7-2", "ch": 7, "no": 2, "tag": "⭐A級・第7章", "type": "single", "q": "用字母「CM」表示公分、用「學號＝年級＋學院＋序號」編碼、以及在原碼末尾加上校驗位防抄寫錯誤，依序屬於哪三種代碼？", "opts": ["表意碼（助記碼）、合成碼、自檢碼", "順序碼、區間碼、位別碼", "自檢碼、順序碼、表意碼", "合成碼、表意碼、順序碼"], "ans": ["A"], "tip": "CM 是表意/助記碼；學號組合多種意義是合成碼；原碼＋校驗位是自檢碼。"}, {"id": "c7-3", "ch": 7, "no": 3, "tag": "⭐A級・第7章", "type": "single", "q": "已知原代碼為 10234，採用【質數法】（權數 17, 13, 7, 5, 3）並以 11 為模計算校驗位，最終生成的自檢碼為？", "opts": ["102340", "102343", "102345", "102348"], "ans": ["B"], "tip": "實算：1×17 + 0×13 + 2×7 + 3×5 + 4×3 = 17+0+14+15+12 = 58；58 mod 11 = 3（11×5=55餘3）→ 102343！"}, {"id": "c7-4", "ch": 7, "no": 4, "tag": "⭐A級・第7章", "type": "single", "q": "已知原代碼為 10112，採用【幾何級數法】（權數 32, 16, 8, 4, 2）並以 11 為模計算校驗位，最終生成的自檢碼為？", "opts": ["101122", "101124", "101126", "101120"], "ans": ["B"], "tip": "實算：1×32 + 0×16 + 1×8 + 1×4 + 2×2 = 32+0+8+4+4 = 48；48 mod 11 = 4（11×4=44餘4）→ 101124！"}, {"id": "c7-5", "ch": 7, "no": 5, "tag": "⭐A級・第7章", "type": "single", "q": "關於 IBM 的 HIPO 圖以及模組結構圖（SC）與 DFD、程序流程圖的區別，下列何者【正確】？", "opts": ["HIPO 圖中，H 圖描述單個模組內部邏輯，IPO 圖描述整體層次結構", "DFD 描述數據流動，模組結構圖（SC）描述模組層次與調用通訊關係，程序流程圖描述單個模組內部執行步驟", "模組結構圖中，實心圓箭頭表示數據通訊，空心圓箭頭表示控制通訊", "從 DFD 導出模組結構圖只有「變換分析」一種策略"], "ans": ["B"], "tip": "A 錯（反了：H 圖看層次外部，IPO 看單模組內部）；C 錯（空心圓＝數據，實心圓＝控制）；D 錯（有變換分析與事務分析兩種）。"}, {"id": "c7-6", "ch": 7, "no": 6, "tag": "⭐A級・第7章", "type": "single", "q": "按「最優 → 最差」排序，4 種模組耦合與 7 種模組聚合（內聚）的正確順序分別是？", "opts": ["耦合：內容→公共→控制→數據；聚合：偶然→邏輯→時間→過程→通訊→順序→功能", "耦合：數據→控制→公共環境→內容；聚合：功能→順序→通訊→過程→時間→邏輯→偶然", "耦合：控制→數據→內容→公共；聚合：順序→功能→時間→通訊→過程→邏輯→偶然", "耦合：數據→公共→控制→內容；聚合：功能→通訊→順序→邏輯→時間→過程→偶然"], "ans": ["B"], "tip": "背口訣！耦合由優到差「數控公內」；聚合由優到差「功順通，過時邏偶」（前三用、後四避；如初始化模組屬時間聚合）。"}, {"id": "c7-7", "ch": 7, "no": 7, "tag": "⭐A級・第7章", "type": "single", "q": "關於模組的扇入係數、扇出係數與控制範圍，下列何者【正確】？", "opts": ["扇入係數應盡可能減小，以避免上層過度依賴底層", "扇出係數越大越好，代表主管模組管得越多越有效率", "應盡可能加大扇入係數（提高共用性、減少冗餘），且好模組的「判斷影響範圍」應是其「控制範圍」的子集", "好模組的控制範圍應是判斷影響範圍的子集"], "ans": ["C"], "tip": "扇入（幾個上層共用它）越大越好；扇出不宜過大或過小；好模組的判斷影響範圍 ⊆ 控制範圍！"}, {"id": "c8-1", "ch": 8, "no": 1, "tag": "⭐A級・第8章", "type": "single", "q": "關於系統測試的方法與四個階段順序（由小到大），下列何者【正確】？", "opts": ["白盒測試只看輸入輸出，常用等價類劃分與邊值分析；階段為系統→組裝→模組→驗收", "黑盒測試不看內部代碼（等價類/邊值/因果圖/猜錯），白盒測試用邏輯覆蓋；四階段為模組（單元）→組裝（集成）→系統→驗收及安裝測試", "測試工作量通常只佔系統開發總工作量的 5% 左右", "黑盒測試主要檢查語句覆蓋、判定覆蓋與多重條件覆蓋"], "ans": ["B"], "tip": "系統測試至少佔開發一半工作量！黑盒＝等價類/邊值/因果圖/猜錯；白盒＝邏輯覆蓋；順序＝單元→組裝→系統→驗收安裝！"}, {"id": "c8-2", "ch": 8, "no": 2, "tag": "⭐A級・第8章", "type": "single", "q": "某單位準備切換資訊系統，希望「既能核對新老系統輸出結果、保證業務平穩延續」，且預算充足可承受雙倍運作成本。最適合採用哪種切換方式？", "opts": ["直接轉換", "並行轉換", "分段轉換", "原型轉換"], "ans": ["B"], "tip": "並行轉換＝新老同時跑、可核對結果最可靠，缺點是雙倍費用；大型複雜系統用分段轉換（注意接口問題）；簡單不重要才用直接轉換。"}, {"id": "c8-3", "ch": 8, "no": 3, "tag": "⭐A級・第8章", "type": "single", "q": "在系統運行維護中，為「擴充新功能與改善系統性能」而進行的維護屬於哪一類？其工作量佔軟體維護總量的比例約為？", "opts": ["正確性維護；17%–21%", "適應性維護；18%–25%", "完善性維護；50%–66%（佔比最高！）", "預防性維護；4%（佔比最低！）"], "ans": ["C"], "tip": "完善性維護＝擴功能/改性能，佔比最高（50%–66%）；預防性最低（4%）；數據維護由 DBA 負責。"}, {"id": "c7-8", "ch": 7, "no": 8, "tag": "⭐A級・第7章", "type": "tf", "q": "模 11 校驗位計算時，若加權總和除以 11 的餘數等於 10，應將校驗位寫成「0」。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！餘 10 一律作 0（例如 32 mod 11 = 10 → 校驗位 0），絕不能拼上兩位數 10！"}, {"id": "c7-9", "ch": 7, "no": 9, "tag": "⭐A級・第7章", "type": "tf", "q": "在模組結構圖中，同層模組可以互相調用，上層模組也可以跨過中間層直接調用最底層模組。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！模組結構圖鐵律：嚴禁同層互調，且調用與通訊均僅限直屬上下層，嚴禁越層！"}, {"id": "c7-10", "ch": 7, "no": 10, "tag": "⭐A級・第7章", "type": "tf", "q": "將「系統啟動初始化」的所有操作放在同一個模組中，這屬於最高級別的「功能聚合」。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！初始化模組因為只是「同一時間點一起執行」，屬於較差的【時間聚合】！"}, {"id": "c8-4", "ch": 8, "no": 4, "tag": "⭐A級・第8章", "type": "tf", "q": "在試運行前的基礎數據準備階段，需要進行歷史數據整理、數據口徑調整、格式化、分類與編碼等工作。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！老師點名試運行要懂「如何準備基礎數據」與「培訓什麼」。"}, {"id": "c8-5", "ch": 8, "no": 5, "tag": "⭐A級・第8章", "type": "tf", "q": "為了提高效率，應該由編寫該模組的程序員親自測試自己的程序，且不需要設計非法輸入數據。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！測試基本原則：程序員應避免測試自己的程序，且非法／非預期輸入也必須測試！"}, {"id": "c9-1", "ch": 9, "no": 1, "tag": "🆕S級・IBM特補", "type": "single", "q": "老師考前特地補講的「IBM 電子商務系統生命週期」，比起傳統信息系統生命週期（建造＋運行）多出「一頭一尾」兩個階段，分別是？", "opts": ["系統規劃、系統維護", "轉換核心商務邏輯、利用知識和信息", "需求捕獲、系統切換", "數據庫設計、安全審計"], "ans": ["B"], "tip": "IBM 四階段循環：轉換核心商務邏輯（頭）→ 建造新系統 → 運行安全環境 → 利用知識和信息（尾）。"}, {"id": "c9-2", "ch": 9, "no": 2, "tag": "🔥S級・RUP/MVC/UML", "type": "single", "q": "關於 RUP、MVC 與 UML 的定義與關係，下列敘述何者【錯誤】？", "opts": ["RUP 四大核心特徵是：用例驅動、以體系結構為中心、迭代的、增量的", "RUP 的不足之處在於未涵蓋軟體全生命週期（缺運行支持）且不支持多項目開發結構", "UML 是一種可視化的面向對象程式設計語言與開發工具", "MVC 是軟體分層設計模式，將類劃分為邊界類（View）、控制類（Controller）與實體類（Model）"], "ans": ["C"], "tip": "UML「三不是」：不是程式語言、不是開發工具、不是開發過程，只是可視化建模語言規格！"}, {"id": "c9-3", "ch": 9, "no": 3, "tag": "🔥S級・UML選圖", "type": "single", "q": "下列哪兩張 UML 圖在 RUP 過程中【不需要】（老師明言本次考試不考）？", "opts": ["構件圖、部署圖", "活動圖、順序圖", "狀態圖、協作圖", "用例圖、類圖"], "ans": ["C"], "tip": "必考 6 圖＝用例圖、類圖、活動圖、順序圖（時序圖）、構件圖、部署圖；不考＝狀態圖、協作圖！"}, {"id": "c9-4", "ch": 9, "no": 4, "tag": "🔥S級・UML選圖", "type": "single", "q": "若要描述「系統寫完後的原始碼檔案、可執行檔、函式庫等軟體物理模組與依賴接口」，以及「硬體伺服器拓撲與軟體安裝位置」，應分別選用哪兩張圖？", "opts": ["部署圖、構件圖", "構件圖、部署圖", "類圖、活動圖", "順序圖、構件圖"], "ans": ["B"], "tip": "別記反！構件圖＝軟體物理模組／代碼組件；部署圖＝硬體物理節點（伺服器/終端）與軟體部署分佈！"}, {"id": "c9-5", "ch": 9, "no": 5, "tag": "🔥S級・UML細節", "type": "single", "q": "關於 UML 的「類（Class）」「對象（Object）」與「需求類型」，下列課件細節何者【正確】？", "opts": ["類由名稱、屬性、操作三部分構成；對象只由名稱與屬性值兩部分構成，沒有操作", "類沒有操作，對象才有操作", "功能性需求描述系統「做得多好」，非功能性需求描述系統「做什麼」", "順序圖與協作圖語義完全不等價，無法互相轉換"], "ans": ["A"], "tip": "EC 第 4 章原話：類 3 部分、對象 2 部分（無操作）；功能需求＝做什麼、非功能需求＝做得多好；順序圖與協作圖語義等價！"}, {"id": "c9-6", "ch": 9, "no": 6, "tag": "🔥S級・用例圖關係", "type": "single", "q": "ATM 機用例圖中，「存款」「提款」「轉帳」三個用例每次執行都【必然強制】先執行「識別卡與密碼」；而「訂貨」只有在發生異常條件時才【可選觸發】「生成錯誤報告」。兩者關係與箭頭方向分別為？", "opts": ["<<include>>（識別卡→提款）；<<extend>>（訂貨→錯誤報告）", "<<include>>（提款→識別卡）；<<extend>>（錯誤報告→訂貨）", "<<extend>>（提款→識別卡）；<<include>>（錯誤報告→訂貨）", "兩者皆為泛化關係，子指向父"], "ans": ["B"], "tip": "口訣背死：include 必做「主指從」（提款→驗卡）；extend 可選「從指主」（錯誤報告→訂貨）！"}, {"id": "c9-7", "ch": 9, "no": 7, "tag": "🔥S級・類圖關係", "type": "single", "q": "在 UML 類圖中，「班級與學生（整體與部分，學生離班仍可獨立存在）」與「汽車與輪胎（強整體與部分，共存亡）」應分別用哪種菱形表示（菱形畫在整體端）？", "opts": ["實心菱形（組合）、空心菱形（普通聚合）", "空心菱形（普通聚合）、實心菱形（組合）", "虛線箭頭（依賴）、空心三角（泛化）", "兩者皆用實心三角表示"], "ans": ["B"], "tip": "空心菱形 ◇ ＝ 普通聚合（可獨立存在）；實心菱形 ◆ ＝ 組合（共存亡）！"}, {"id": "c9-8", "ch": 9, "no": 8, "tag": "⭐A級・RUP銜接", "type": "single", "q": "關於 RUP 系統分析到設計的圖表銜接順序，下列何者【正確】？", "opts": ["部署圖 → 總實體類圖 → 時序圖 → 用例圖", "基本用例圖 → 實現用例圖 → 時序圖（針對每個實現用例）→ VOPC 圖 → 總實體類圖 → 關係數據庫建表", "總實體類圖 → VOPC 圖 → 基本用例圖 → 詞彙表", "構件圖 → 實現用例圖 → 數據庫建表 → 活動圖"], "ans": ["B"], "tip": "牢記 RUP 鏈路：需求（用例圖/事件流/活動圖）→ 分析（實現用例→時序圖→VOPC）→ 設計（總實體類→數據庫 DDL→構件/部署圖）。"}, {"id": "c9-9", "ch": 9, "no": 9, "tag": "⭐A級・時序圖MVC", "type": "single", "q": "在 MVC 架構的時序圖中，關於 Actor 與三類對象的交互規則及命名，下列何者【錯誤】？", "opts": ["Actor 永遠放在最左側，且只能與邊界類（如 OrderForm）交互", "邊界類不可直接讀寫實體類，必須透過控制類（如 OrderControl）協調", "時序圖中每條指向某個類的消息，最終對應為該類需要實現的方法", "若「顧客」既是操作系統的外部人員，又是資料庫要查詢的顧客表，只需在最左側畫一個 Customer(Actor) 即可兼任實體類"], "ans": ["D"], "tip": "EC 第 6 章 Place Order 經典原例：最左側放 Customer(Actor)，右側實體區同時放 Customer(Entity)，兩者分開繪製！"}, {"id": "c9-10", "ch": 9, "no": 10, "tag": "⭐A級・實體類建表", "type": "single", "q": "將總實體類圖映射為關係型數據庫時，對「1:N 關聯（1 顧客對 N 訂單）」與「M:N 關聯（訂單與商品）」的標準建表規則是？", "opts": ["1:N 把 N 方主鍵放進 1 方；M:N 把兩表直接合併", "1:N 把 1 方主鍵放進 N 方作外鍵；M:N 必須新增一張中間關聯表並放入兩端主鍵作外鍵", "1:N 新增中間表；M:N 只需在任一方加外鍵", "實體類不需設主鍵，外鍵可隨意放置"], "ans": ["B"], "tip": "口訣：1:N「把 1 放進多」；M:N「必建中間關聯表」（如 Order_Product(OrderID, ProductID, Number)）！"}, {"id": "c9-11", "ch": 9, "no": 11, "tag": "🔥S級・用例圖細節", "type": "tf", "q": "在 UML 用例圖中，若參與者（Actor）與用例之間的關聯線加上了箭頭，箭頭方向代表「信息的流向」。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！課件原話超大陷阱：箭頭方向表明「誰發起了交互」，而不是「信息的流向」！"}, {"id": "c9-12", "ch": 9, "no": 12, "tag": "🔥S級・活動vs時序", "type": "tf", "q": "活動圖強調「從活動到活動」的控制流（可畫泳道與並行），而順序圖（時序圖）強調「從對象到對象」按時間順序的控制流。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！必背易混區分！"}, {"id": "c9-13", "ch": 9, "no": 13, "tag": "⭐A級・實現用例", "type": "tf", "q": "實現用例圖中，一個基本用例可對應多個實現用例（1:N），箭頭由右邊虛線橢圓（實現用例）指向左邊實線橢圓（基本用例）。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！口訣「虛指實」，每個實現用例對應畫一張時序圖。"}, {"id": "c9-14", "ch": 9, "no": 14, "tag": "⭐A級・控制類與角色", "type": "tf", "q": "「會員發表書評」與「管理員審核書評」因為處理同一條書評，可合併在同一個實現用例中；且同基本用例下多個實現用例絕不能共用同一個控制類。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！兩句全反！不同角色（會員 vs 管理員）必須拆成不同實現用例；但同一基本用例下多個實現用例「可以共用同一個控制類（類少方法多），也可以各自獨立（類多方法少）」！"}, {"id": "c9-15", "ch": 9, "no": 15, "tag": "⭐A級・設計一致性", "type": "tf", "q": "在系統設計階段若對實體類進行了拆分調整，原先分析階段畫好的時序圖不需修改；且需求分析中「遊客」可以同時執行註冊與登錄。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！兩處皆錯：① 拆分實體類後對應時序圖必須同步重畫保持一致；② 遊客只能「註冊」，不能「登錄」（登錄只屬會員）！"}, {"id": "c3-6", "ch": 3, "no": 6, "tag": "🔥S級・老師明示必考", "type": "single", "q": "某企業須綜合考量地價模型、物流成本與地方政策，決定「新工廠廠址選擇」。此問題屬於何種決策？最適合由哪類系統支援？", "opts": ["結構化決策；傳統 MIS", "非結構化決策；傳統 MIS", "半結構化決策；決策支持系統（DSS）", "結構化決策；決策支持系統（DSS）"], "ans": ["C"], "tip": "老師原話明示必考！廠址選擇、投資組合、市場營銷方案、年度產銷計劃皆屬「半結構化決策」，由 DSS（人機結合）支援。"}, {"id": "c5-6", "ch": 5, "no": 6, "tag": "⭐A級・老師二度強調", "type": "single", "q": "在 BSP 方法的 U/C 矩陣中，把 C 排到主對角線附近並框出子系統後，落在「方框之外的 U」（由對應 C 畫箭頭指向它）代表什麼？", "opts": ["多餘的數據類，應直接刪除", "子系統之間的數據流（數據交換關係）", "該業務過程違反了一致性原則", "外部實體直接讀寫數據存儲"], "ans": ["B"], "tip": "框內＝子系統內部運作；落在方框外的 U（從對應 C 畫箭頭連過去）＝子系統之間的數據交換關係！"}, {"id": "c7-11", "ch": 7, "no": 11, "tag": "⭐A級・餘10作0必考坑", "type": "single", "q": "已知原代碼為 21114，採用算術級數法（權數 6, 5, 4, 3, 2）與模 11 計算校驗位，加權總和為 32。請問最終生成的自檢碼是？", "opts": ["2111410", "211149", "211140", "211141"], "ans": ["C"], "tip": "32 ÷ 11 = 2 餘 10！模 11 校驗位規則：餘 10 一律作 0，絕不能寫兩位數 10，故最終自檢碼為 211140！"}, {"id": "c7-12", "ch": 7, "no": 12, "tag": "⭐A級・之前踩坑必背", "type": "tf", "q": "在模組結構圖中，同層模組之間可以互相調用，且設計時應盡量減小「扇入係數」。", "opts": ["對", "錯"], "ans": ["B"], "tip": "雙重地雷全錯！① 嚴禁同層互調與越層調用（只能上層調直屬下層）；② 應盡可能「加大扇入係數」（提高共用度、減少重複代碼）！"}, {"id": "c9-16", "ch": 9, "no": 16, "tag": "🔥S級・UML靈活選圖", "type": "single", "q": "某團隊要描述系統的 Web 伺服器、資料庫伺服器等「硬體物理節點拓撲」，以及軟體要安裝部署在哪台機器上，應選用哪張 UML 圖？", "opts": ["構件圖", "部署圖", "活動圖", "順序圖"], "ans": ["B"], "tip": "硬體伺服器拓撲與軟體部署位置＝部署圖；軟體原始碼／物理模組依賴＝構件圖，兩者別搞混！"}, {"id": "c9-17", "ch": 9, "no": 17, "tag": "🔥S級・include/extend", "type": "single", "q": "在網購用例圖中，「下訂單」基礎用例只有在促銷條件滿足時，才「可選觸發」使用優惠券用例。兩者是什麼關係？箭頭指向哪邊？", "opts": ["<<include>>，「下訂單」指向「使用優惠券」", "<<include>>，「使用優惠券」指向「下訂單」", "<<extend>>，「下訂單」指向「使用優惠券」", "<<extend>>，「使用優惠券」指向「下訂單」"], "ans": ["D"], "tip": "口訣：include 必做「主指從」；extend 可選/條件觸發「從指主」（使用優惠券 → 下訂單）！"}, {"id": "c9-18", "ch": 9, "no": 18, "tag": "⭐A級・實現用例箭頭", "type": "tf", "q": "在 RUP 系統分析中，一個基本用例只能對應一個實現用例，且實現箭頭是由左邊「基本用例（實線）」指向右邊「實現用例（虛線）」。", "opts": ["對", "錯"], "ans": ["B"], "tip": "雙重錯誤！① 一個基本用例可對應多個實現用例（1:N）；② 箭頭永遠由右邊虛線（實現用例）指向左邊實線（基本用例），口訣「虛指實」！"}, {"id": "c9-19", "ch": 9, "no": 19, "tag": "🔥S級・UML定位與不考圖", "type": "tf", "q": "UML 是一種可視化的面向對象程式設計語言，且在 RUP 開發過程中必須繪製狀態圖與協作圖。", "opts": ["對", "錯"], "ans": ["B"], "tip": "雙重錯誤！① UML 不是程式語言，只是可視化建模語言規格；② 老師明言 RUP 中不需要狀態圖與協作圖（本次不考）！"}, {"id": "c6-11", "ch": 6, "no": 11, "tag": "🔥S級・之前踩坑必背", "type": "single", "q": "關於系統分析階段的數據字典（DD）、DFD 與處理邏輯三工具，下列何者【正確】？", "opts": ["數據字典的「處理過程」必須把頂層到最底層的所有處理逐一說明", "數據流程圖（DFD）與數據字典（DD）共同構成系統完整的邏輯模型", "三種處理邏輯工具的可讀性由高到低為：判斷表 ＞ 結構式語言 ＞ 判斷樹", "DFD 中外部實體可以直接把數據寫入數據存儲，不須經過處理"], "ans": ["B"], "tip": "你之前踩過的坑！可讀性是「判斷樹 ＞ 結構式語言 ＞ 判斷表」（樹最直觀，表最花眼但能查遺漏矛盾）；DD 只寫最底層處理；DFD 禁 S-D 直連！"}, {"id": "c3-7", "ch": 3, "no": 7, "tag": "🔥S級・MIS vs DSS", "type": "tf", "q": "傳統 MIS 強調解決半結構化問題、追求決策「有效性」；而 DSS 強調解決結構化問題、追求作業「效率」。", "opts": ["對", "錯"], "ans": ["B"], "tip": "完全說反！傳統 MIS 解結構化、追「效率」（數據驅動）；DSS 解半/非結構化、追「有效性」（模型＋數據雙驅動）！"}, {"id": "c10-1", "ch": 10, "no": 1, "tag": "模擬卷・📌B級・第1章", "type": "single", "q": "企業管理信息系統最早從「財務」開始應用，最主要原因不包括下列何者？", "opts": ["財務業務規則標準明確、高度結構化", "財務數據量大、手工計算繁瑣易錯，電腦替代效益顯著", "財務是企業經營核心，投資回報快、風險低", "財務業務完全屬於非結構化創意決策"], "ans": ["D"], "tip": "財務業務高度結構化（非結構化就沒法最早程式化！）。"}, {"id": "c10-2", "ch": 10, "no": 2, "tag": "模擬卷・📌B級・第1章", "type": "single", "q": "一家資金與 IT 人力有限的中小企業，希望無需自建機房就能按月訂閱使用客戶關係管理（CRM）軟體（如 Salesforce）。該企業選擇的建設方式是？", "opts": ["自主開發", "買斷商品化軟體", "租用（SaaS 軟體即服務）", "局域網 C/S 客製開發"], "ans": ["C"], "tip": "按月訂閱、免自建機房、中小企業、Salesforce ➔ 100% 指向 SaaS！"}, {"id": "c10-3", "ch": 10, "no": 3, "tag": "模擬卷・📌B級・第2章", "type": "single", "q": "超市收銀員每天掃碼產生的「每筆商品銷售明細」屬於作業層信息，相較於總經理看的戰略層信息，其特點為？", "opts": ["來源內部為主、壽命短、精度高、使用頻率高", "來源外部為主、壽命長、精度低、使用頻率低", "來源內部為主、壽命長、保密要求最高", "加工方法不固定、高度預測性"], "ans": ["A"], "tip": "作業層：內部、壽命短、高精度明細、高頻率、低保密、加工方法固定。"}, {"id": "c10-4", "ch": 10, "no": 4, "tag": "模擬卷・📌B級・第3章", "type": "single", "q": "在 MRP 演進歷史中，哪個階段首次加入「能力需求計劃（CRP）」解決產能回饋問題？哪個階段又擴展到供應鏈內外部全面資源整合？", "opts": ["MRP、MRP II", "閉環 MRP、ERP", "MRP II、ERP", "閉環 MRP、MRP II"], "ans": ["B"], "tip": "閉環 MRP 加入 CRP 回饋閉環；ERP 擴展到企業內外部資源與供應鏈協同。"}, {"id": "c10-5", "ch": 10, "no": 5, "tag": "模擬卷・🔥S級・第3章", "type": "single", "q": "某連鎖餐飲集團高層面對突如其來的食安輿論風暴，須緊急決定「品牌危機公關策略」；同時財務部每月依固定公式進行「門店固定資產折舊計算」。兩者分別屬於？", "opts": ["半結構化決策、結構化決策", "非結構化決策、結構化決策", "結構化決策、非結構化決策", "非結構化決策、半結構化決策"], "ans": ["B"], "tip": "突發危機公關＝無先例無公式（非結構化）；固定資產折舊＝固定公式（結構化）。"}, {"id": "c10-6", "ch": 10, "no": 6, "tag": "模擬卷・🔥S級・第3章", "type": "single", "q": "關於決策支持系統（DSS）的三個核心部件，下列組合完全正確的是？", "opts": ["數據庫系統（DB+DBMS）、模型庫系統（MB+MBMS）、會話接口系統（DGMS）", "業務流程圖、數據流程圖、數據字典", "邊界類、控制類、實體類", "主生產計劃、物料清單、庫存台帳"], "ans": ["A"], "tip": "DSS 三核心部件：數據庫＋模型庫＋會話接口（人機交互）。"}, {"id": "c10-7", "ch": 10, "no": 7, "tag": "模擬卷・📌B級・第4章", "type": "single", "q": "開發一套「需求高度明確、業務相對穩定、規模較大、要求文檔高度規範」的大型銀行核心帳務系統，最適合採用的開發方法與模型是？", "opts": ["原型法；螺旋模型", "結構化方法；瀑布模型", "原型法；瀑布模型", "面向對象法；蛛網模型"], "ans": ["B"], "tip": "需求明確穩定的較大型系統 ➔ 結構化方法（瀑布模型），整體性好、文檔規範。"}, {"id": "c10-8", "ch": 10, "no": 8, "tag": "模擬卷・⭐A級・第5章", "type": "single", "q": "IBM 提出的企業系統規劃法（BSP）共有八個步驟，老師反覆強調其中最核心的是哪四個步驟？", "opts": ["第 1–4 步", "第 3–6 步（定義業務過程、定義數據類、建立 U/C 矩陣、定義總體結構）", "第 5–8 步", "第 1、2、7、8 步"], "ans": ["B"], "tip": "老師二度強調：BSP 八步中最核心的是第 3 到第 6 步！"}, {"id": "c10-9", "ch": 10, "no": 9, "tag": "模擬卷・🔥S級・第6章", "type": "single", "q": "在系統分析中，關於數據流程圖（DFD）與數據字典（DD），下列敘述何者【錯誤】？", "opts": ["DFD 是結構化分析最基本、最重要的邏輯模型工具", "DFD 中處理的編號通常冠以字母 P，數據存儲冠以 D，數據流冠以 F，外部實體冠以 S", "數據字典中「處理過程」應僅對最底層處理進行說明", "數據字典中不需要說明數據流的來源與去向"], "ans": ["D"], "tip": "數據字典對「數據流」的定義必須包含來源、去向、數據組成與數據流量！"}, {"id": "c10-10", "ch": 10, "no": 10, "tag": "模擬卷・🔥S級・第6章", "type": "single", "q": "當某業務處理邏輯的「條件非常多、取值組合複雜，且必須嚴密檢查規則是否有遺漏或矛盾」時，最適合選用哪種表達工具？", "opts": ["結構式語言", "判斷樹", "判斷表（決策表）", "組織結構圖"], "ans": ["C"], "tip": "條件取值複雜且需檢驗完備性（防遺漏與矛盾）➔ 選判斷表！"}, {"id": "c10-11", "ch": 10, "no": 11, "tag": "模擬卷・⭐A級・第7章", "type": "single", "q": "已知原代碼為 11021，採用【幾何級數法】（權數 32, 16, 8, 4, 2）與模 11 計算校驗位，生成的自檢碼為？", "opts": ["110210", "110213", "110215", "110218"], "ans": ["B"], "tip": "實算：1×32 + 1×16 + 0×8 + 2×4 + 1×2 = 32+16+0+8+2 = 58；58 mod 11 = 3 → 110213！"}, {"id": "c10-12", "ch": 10, "no": 12, "tag": "模擬卷・⭐A級・第7章", "type": "single", "q": "在模組聚合（內聚）的七個層次中，若一個模組內部「上一個處理的輸出直接作為下一個處理的輸入」，這屬於哪種聚合？其品質次於哪種聚合？", "opts": ["順序聚合；次於功能聚合", "通訊聚合；次於時間聚合", "過程聚合；次於偶然聚合", "邏輯聚合；次於功能聚合"], "ans": ["A"], "tip": "口訣「功順通，過時邏偶」：功能最優，其次順序聚合（上步輸出＝下步輸入）！"}, {"id": "c10-13", "ch": 10, "no": 13, "tag": "模擬卷・⭐A級・第7章", "type": "single", "q": "在模組結構圖設計中，若兩個模組之間「直接互相修改對方內部的程式碼或局部數據」，這屬於最差、嚴禁出現的哪種耦合？", "opts": ["數據耦合", "控制耦合", "公共環境耦合", "內容耦合"], "ans": ["D"], "tip": "耦合四級「數控公內」：數據耦合最優，內容耦合最差、嚴禁使用！"}, {"id": "c10-14", "ch": 10, "no": 14, "tag": "模擬卷・⭐A級・第8章", "type": "single", "q": "使用「等價類劃分、邊值分析、因果圖、猜錯」四種方法設計測試數據，屬於哪類測試？若測試「所有判定分支與條件組合」，又屬於哪類測試？", "opts": ["白盒測試、黑盒測試", "黑盒測試、白盒測試", "驗收測試、單元測試", "試運行測試、並行測試"], "ans": ["B"], "tip": "黑盒＝等價類/邊值/因果圖/猜錯；白盒＝邏輯覆蓋（語句→判定→條件→多重條件）。"}, {"id": "c10-15", "ch": 10, "no": 15, "tag": "模擬卷・⭐A級・第8章", "type": "single", "q": "某小商店的單機庫存軟體流程簡單、歷史數據也不重要，老闆希望花費最少、最快切換到新軟體。最適合的系統切換方式是？", "opts": ["直接轉換", "並行轉換", "分段轉換", "螺旋轉換"], "ans": ["A"], "tip": "處理不複雜、數據不重要、費用最低（但風險最大）➔ 直接轉換！"}, {"id": "c10-16", "ch": 10, "no": 16, "tag": "模擬卷・⭐A級・第8章", "type": "single", "q": "系統上線後，為「適應操作系統升級或企業稅法管理規定變動」所做的維護，以及工作量佔比最低（約 4%）的維護分別是？", "opts": ["完善性維護、正確性維護", "適應性維護、預防性維護", "正確性維護、預防性維護", "預防性維護、適應性維護"], "ans": ["B"], "tip": "適應環境／管理變化＝適應性維護（18–25%）；佔比最低（4%）＝預防性維護！"}, {"id": "c10-17", "ch": 10, "no": 17, "tag": "模擬卷・🆕S級・IBM特補", "type": "single", "q": "IBM 電子商務系統生命週期的最後一個階段「利用知識和信息」，主要體現了什麼思想？", "opts": ["系統上線後即徹底結束生命週期，無需再迭代", "僅重視硬體伺服器採購", "透過商務智能數據分析反哺決策與業務流程改進，由信息管理上升到知識管理", "僅進行程式 Bug 修復"], "ans": ["C"], "tip": "IBM 生命週期循環往復，最後階段將積累數據轉為知識反哺決策與業務改進。"}, {"id": "c10-18", "ch": 10, "no": 18, "tag": "模擬卷・🔥S級・UML選圖", "type": "single", "q": "某電商分析員要畫出「跨顧客、銷售部、倉庫部三個部門的訂單審批工作流，並呈現扣庫存與開發票兩項動作同時並行」，應選用哪張 UML 圖？", "opts": ["類圖", "活動圖（帶泳道與並行分叉／匯合）", "構件圖", "部署圖"], "ans": ["B"], "tip": "看到「跨部門泳道、業務工作流、並行分叉／匯合、活動到活動控制流」➔ 秒選活動圖！"}, {"id": "c10-19", "ch": 10, "no": 19, "tag": "模擬卷・🔥S級・用例與類圖", "type": "single", "q": "關於 UML 用例圖與類圖的關係符號，下列配對完全【正確】的是？", "opts": ["<<extend>>：虛線箭頭，基礎用例指向擴展用例", "泛化（繼承）：虛線箭頭，父類指向子類", "組合（共存亡）：實線＋整體端實心菱形 ◆；普通聚合（可獨立）：實線＋整體端空心菱形 ◇", "<<include>>：實線空心三角，子用例指向基礎用例"], "ans": ["C"], "tip": "A 錯（extend 從指主）；B 錯（泛化實線空心三角，子指父）；D 錯（include 虛線箭頭，主指從）。"}, {"id": "c10-20", "ch": 10, "no": 20, "tag": "模擬卷・⭐A級・RUP與建表", "type": "single", "q": "在 RUP 系統設計中，關於「VOPC 圖」「總實體類圖」與「M:N 關聯建表」，下列何者【正確】？", "opts": ["VOPC 圖只包含邊界類，不包含控制類與實體類", "合併所有 VOPC 中的實體類並補全屬性與多重性，形成總實體類圖，再據此映射關係數據庫", "M:N 關聯建表時，只需把一方主鍵放入另一方作外鍵，不須建中間表", "1:N 關聯建表時，應將多方主鍵放入一方表中作外鍵"], "ans": ["B"], "tip": "VOPC 彙整單一用例的邊界/控制/實體三類；合併全部實體類成總實體類圖轉數據庫；1:N 放多方、M:N 必建中間表！"}, {"id": "c10-21", "ch": 10, "no": 21, "tag": "模擬卷・📌B級・第1章", "type": "tf", "q": "B/S 架構因為客戶端只需瀏覽器、免安裝專用軟體，所以其伺服器負載比 C/S 架構更輕。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！B/S 客戶端零維護沒錯，但計算都壓在伺服器，所以【伺服器負載比 C/S 更重】！"}, {"id": "c10-22", "ch": 10, "no": 22, "tag": "模擬卷・📌B級・第2章", "type": "tf", "q": "數據是未加工的客觀符號，信息是加工後能消除不確定性並對決策有價值的數據，同一數據經不同人處理得到的信息價值可能不同。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！完全符合第 2 章核心概念。"}, {"id": "c10-23", "ch": 10, "no": 23, "tag": "模擬卷・🔥S級・第3章", "type": "tf", "q": "「選擇新工廠廠址」與「制定年度產銷計劃」通常屬於半結構化決策，最適合由決策支持系統（DSS）以人機結合方式支援。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！老師原話明示必考點。"}, {"id": "c10-24", "ch": 10, "no": 24, "tag": "模擬卷・⭐A級・第5章", "type": "tf", "q": "U/C 矩陣中，每一列代表一個數據類，為了滿足一致性檢驗，每一列只能出現唯一一個 C。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！每列唯一一個 C（數據唯一產生者），防止冗餘與衝突。"}, {"id": "c10-25", "ch": 10, "no": 25, "tag": "模擬卷・🔥S級・第6章", "type": "tf", "q": "在數據流程圖（DFD）中，為了簡化圖面，外部實體可以直接把數據寫入數據存儲，不須經過處理。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！DFD 紅線：S↔D、S↔S、D↔D 嚴禁直接相連，中間必須經過處理 P！"}, {"id": "c10-26", "ch": 10, "no": 26, "tag": "模擬卷・⭐A級・第7章", "type": "tf", "q": "模組設計應追求「高耦合、低聚合」，且設計時應盡量減小模組的扇入係數。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！完全說反！應追求【低耦合（數據最優）、高聚合（功能最優）】，並【盡可能加大扇入係數】！"}, {"id": "c10-27", "ch": 10, "no": 27, "tag": "模擬卷・⭐A級・第8章", "type": "tf", "q": "在系統切換的三種方式中，「分段轉換」特別適合大型複雜系統，但新老系統並存過渡期容易出現接口問題。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！完全符合第 8 章分段轉換的適用場景與缺點。"}, {"id": "c10-28", "ch": 10, "no": 28, "tag": "模擬卷・🔥S級・UML定位", "type": "tf", "q": "UML 是一種統一的可視化建模語言規格，它既不是程式設計語言，也不是開發工具或開發過程；在 RUP 中不需要繪製狀態圖與協作圖。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！精準踩中 UML 三不是與 RUP 不考圖黑名單。"}, {"id": "c10-29", "ch": 10, "no": 29, "tag": "模擬卷・⭐A級・時序圖MVC", "type": "tf", "q": "在 MVC 時序圖中，為了加快系統查詢速度，參與者（Actor）可以直接向控制類發送請求，邊界類也可以直接讀寫實體類。", "opts": ["對", "錯"], "ans": ["B"], "tip": "錯！嚴禁跳級！必守 Actor ↔ 邊界類 ↔ 控制類 ↔ 實體類。"}, {"id": "c10-30", "ch": 10, "no": 30, "tag": "模擬卷・⭐A級・實現與控制", "type": "tf", "q": "同一基本用例底下拆出的多個實現用例（例如圖書管理的新增、修改、刪除），其時序圖可以共用同一個控制類，也可以各自使用獨立控制類。", "opts": ["對", "錯"], "ans": ["A"], "tip": "對！老師在 16_1 評審音稿明確肯定：共用（類少方法多）或獨立（類多方法少）皆正確，只要前後圖表一致即可。"}];
+
+    // ---- State ----
+    const LETTERS = ["A", "B", "C", "D", "E", "F"];
+    let state = loadState();
+    let scope = "all";       // "all" | "focus" | "unmastered" | "stier" | chapterId(number)
+    let typeFilter = "all";  // "all" | "single" | "multi" | "tf"
+    let mode = "quiz";       // "quiz" | "flash"
+    let queue = [];
+    let curIdx = 0;
+    let curOptOrder = [];    // array of { dispKey, origKey, text }
+    let selectedKeys = new Set();
+    let answered = false;
+    let flashRevealed = false;
+    let autoTimer = null;
+
+    function defaultState() {
+      return {
+        mastered: [],
+        focus: [...INITIAL_FOCUS_IDS],
+        totalAnswered: 0,
+        totalCorrect: 0,
+        streak: 0,
+        theme: "light",
+        shufQ: false,
+        shufOpt: true,
+        autoNext: true
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️ 淺色" : "🌙 深色";
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function isMastered(id) { return state.mastered.includes(id); }
+    function isFocus(id) { return state.focus.includes(id); }
+
+    function markMastered(id, yes) {
+      state.mastered = state.mastered.filter(x => x !== id);
+      if (yes) state.mastered.push(id);
+    }
+    function markFocus(id, yes) {
+      state.focus = state.focus.filter(x => x !== id);
+      if (yes) state.focus.push(id);
+    }
+
+    function getFilteredBase() {
+      return QUESTIONS.filter(q => {
+        if (scope === "focus" && !isFocus(q.id)) return false;
+        if (scope === "unmastered" && isMastered(q.id)) return false;
+        if (scope === "stier" && !(q.tag && (q.tag.includes("S級") || q.tag.includes("特補")))) return false;
+        if (typeof scope === "number" && q.ch !== scope) return false;
+        if (typeFilter !== "all" && q.type !== typeFilter) return false;
+        return true;
+      });
+    }
+
+    function rebuildQueue(keepCurrentId) {
+      clearTimeout(autoTimer);
+      const prevId = keepCurrentId && queue[curIdx] ? queue[curIdx].id : null;
+      let list = getFilteredBase();
+      if (state.shufQ) list = shuffleArr(list);
+      queue = list;
+      if (prevId) {
+        const idx = queue.findIndex(q => q.id === prevId);
+        curIdx = idx >= 0 ? idx : 0;
+      } else {
+        curIdx = 0;
+      }
+      prepareCurrentQuestion();
+      renderAll();
+    }
+
+    function prepareCurrentQuestion() {
+      clearTimeout(autoTimer);
+      selectedKeys = new Set();
+      answered = false;
+      flashRevealed = false;
+      const q = queue[curIdx];
+      if (!q) { curOptOrder = []; return; }
+      const rawOpts = q.opts.map((text, idx) => ({ origKey: LETTERS[idx], text }));
+      const ordered = (state.shufOpt && q.type !== "tf") ? shuffleArr(rawOpts) : rawOpts;
+      curOptOrder = ordered.map((item, idx) => ({
+        dispKey: LETTERS[idx],
+        origKey: item.origKey,
+        text: item.text
+      }));
+    }
+
+    function renderKPIs() {
+      const total = QUESTIONS.length;
+      const mast = state.mastered.length;
+      const pct = total ? ((mast / total) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpi-mastered").textContent = `${mast} / ${total}`;
+      document.getElementById("kpi-focus").textContent = String(state.focus.length);
+      document.getElementById("kpi-acc").textContent = state.totalAnswered
+        ? Math.round((state.totalCorrect / state.totalAnswered) * 100) + "%"
+        : "--%";
+      document.getElementById("kpi-streak").textContent = String(state.streak);
+      document.getElementById("prog-text").textContent = `${pct}%（${mast}/${total} 題已熟記）`;
+      document.getElementById("prog-fill").style.width = pct + "%";
+    }
+
+    function renderFilters() {
+      const sWrap = document.getElementById("scope-pills");
+      const unmCount = QUESTIONS.filter(q => !isMastered(q.id)).length;
+      const sTierCount = QUESTIONS.filter(q => q.tag && (q.tag.includes("S級") || q.tag.includes("特補"))).length;
+
+      const pills = [
+        { val: "all", label: "全書全部題目", cnt: `${state.mastered.length}/${QUESTIONS.length}`, cls: "" },
+        { val: "focus", label: "🔴 錯題/模糊池", cnt: `${state.focus.length}`, cls: "danger-pill" },
+        { val: "unmastered", label: "🎯 尚未熟記", cnt: `${unmCount}`, cls: "" },
+        { val: "stier", label: "🔥 老師 S 級必考", cnt: `${sTierCount}`, cls: "hot-pill" }
+      ];
+      CHAPTERS.forEach(c => {
+        const chQs = QUESTIONS.filter(q => q.ch === c.id);
+        const chMast = chQs.filter(q => isMastered(q.id)).length;
+        pills.push({ val: c.id, label: c.name, cnt: `${chMast}/${chQs.length}`, cls: "" });
+      });
+
+      sWrap.innerHTML = "";
+      pills.forEach(p => {
+        const b = document.createElement("button");
+        b.className = `pill ${p.cls} ${scope === p.val ? "active" : ""}`;
+        b.innerHTML = `<span>${p.label}</span><span class="cnt">${p.cnt}</span>`;
+        b.onclick = () => { scope = p.val; rebuildQueue(false); };
+        sWrap.appendChild(b);
+      });
+
+      // Type pills based on current scope
+      const inScope = QUESTIONS.filter(q => {
+        if (scope === "focus" && !isFocus(q.id)) return false;
+        if (scope === "unmastered" && isMastered(q.id)) return false;
+        if (scope === "stier" && !(q.tag && (q.tag.includes("S級") || q.tag.includes("特補")))) return false;
+        if (typeof scope === "number" && q.ch !== scope) return false;
+        return true;
+      });
+      const tPills = [
+        { val: "all", label: "全部題型", cnt: inScope.length },
+        { val: "single", label: "單選題", cnt: inScope.filter(q => q.type === "single").length },
+        { val: "multi", label: "多選題", cnt: inScope.filter(q => q.type === "multi").length },
+        { val: "tf", label: "判斷題", cnt: inScope.filter(q => q.type === "tf").length }
+      ];
+      const tWrap = document.getElementById("type-pills");
+      tWrap.innerHTML = "";
+      tPills.forEach(p => {
+        const b = document.createElement("button");
+        b.className = `pill ${typeFilter === p.val ? "active" : ""}`;
+        b.innerHTML = `<span>${p.label}</span><span class="cnt">${p.cnt}</span>`;
+        b.onclick = () => { typeFilter = p.val; rebuildQueue(false); };
+        tWrap.appendChild(b);
+      });
+    }
+
+    function typeLabel(t) {
+      return t === "single" ? "單選題" : (t === "multi" ? "多選題" : "判斷題");
+    }
+
+    function tierBadgeClass(tag) {
+      if (!tag) return "b-tier";
+      if (tag.includes("S級") || tag.includes("特補")) return "s-tier";
+      if (tag.includes("A級")) return "a-tier";
+      return "b-tier";
+    }
+
+    function renderCard() {
+      const card = document.getElementById("q-card");
+      if (!queue.length) {
+        card.innerHTML = `<div class="empty-state">
+          <div style="font-size:28px; margin-bottom:8px;">🎉</div>
+          <div style="font-size:16px; font-weight:800; color:var(--text);">當前篩選條件下沒有題目啦！</div>
+          <p style="margin:6px 0 14px;">${scope === "focus" ? "你的 🔴 錯題/模糊池已全部清零，太強了！" : "請切換其他章節或題型繼續刷題。"}</p>
+          <button class="btn primary" onclick="scope='all';typeFilter='all';rebuildQueue(false);">回到全書全部題目</button>
+        </div>`;
+        return;
+      }
+
+      const q = queue[curIdx];
+      const chObj = CHAPTERS.find(c => c.id === q.ch);
+      const mastered = isMastered(q.id);
+      const focused = isFocus(q.id);
+
+      let html = `
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge">${curIdx + 1} / ${queue.length}</span>
+            <span class="badge">${typeLabel(q.type)}</span>
+            <span class="badge">${chObj ? chObj.name : ""}</span>
+            ${q.tag ? `<span class="badge ${tierBadgeClass(q.tag)}">${q.tag}</span>` : ""}
+            ${mastered ? `<span class="badge done">✅ 已熟記</span>` : ""}
+          </div>
+          <button class="icon-btn ${focused ? "primary" : ""}" style="${focused ? "background:var(--danger);border-color:var(--danger);" : ""}" id="btn-toggle-focus">
+            ${focused ? "🔴 移出錯題/模糊池" : "🔴 標為模糊/錯題"}
+          </button>
+        </div>
+        <div class="q-stem">${escapeHtml(q.q)}</div>
+        <div class="opts" id="opts-box"></div>
+      `;
+
+      if (mode === "quiz") {
+        if (q.type === "multi" && !answered) {
+          html += `<div style="margin-top:12px;"><button class="btn primary" id="btn-submit-multi">提交多選答案 (Enter)</button></div>`;
+        }
+        if (answered) {
+          const isRight = checkAnswerExact(q);
+          const ansDisplay = q.ans.map(ok => {
+            const found = curOptOrder.find(o => o.origKey === ok);
+            return found ? (q.type === "tf" ? found.text : `${found.dispKey}. ${found.text}`) : ok;
+          }).join("；");
+          html += `
+            <div class="tip-box ${isRight ? "ok" : "bad"}">
+              <div class="tip-title">${isRight ? "✅ 回答正確！已自動標為熟記" : "❌ 答錯了！已自動加入 🔴 錯題/模糊池"}</div>
+              <div><b>正確答案：</b>${escapeHtml(ansDisplay)}</div>
+              <div style="margin-top:4px;"><b>🧠 考場記憶錨點：</b>${escapeHtml(q.tip)}</div>
+            </div>
+          `;
+        }
+      } else {
+        // Flashcard mode
+        if (!flashRevealed) {
+          html += `<div class="flash-trigger" id="btn-flash-reveal">👀 先在腦中回想答案，點擊此處或按 Space 翻面查看解析</div>`;
+        } else {
+          const ansDisplay = q.ans.map(ok => {
+            const found = curOptOrder.find(o => o.origKey === ok);
+            return found ? (q.type === "tf" ? found.text : `${found.dispKey}. ${found.text}`) : ok;
+          }).join("；");
+          html += `
+            <div class="tip-box ok">
+              <div class="tip-title">🧠 考場記憶錨點與正確答案</div>
+              <div><b>正確答案：</b>${escapeHtml(ansDisplay)}</div>
+              <div style="margin-top:4px;">${escapeHtml(q.tip)}</div>
+            </div>
+            <div class="flash-rate">
+              <button class="rate-btn fuzzy" id="btn-rate-fuzzy">🔴 還模糊（加入重刷）</button>
+              <button class="rate-btn master" id="btn-rate-master">✅ 已記熟（下一題）</button>
+            </div>
+          `;
+        }
+      }
+
+      html += `
+        <div class="q-nav">
+          <div class="nav-group">
+            <button class="btn" id="btn-prev" ${curIdx === 0 ? "disabled" : ""}>← 上一題</button>
+            <button class="btn primary" id="btn-next" ${curIdx >= queue.length - 1 ? "disabled" : ""}>下一題 →</button>
+          </div>
+          <span style="font-size:12px; color:var(--muted);">題目 ID：${q.id}</span>
+        </div>
+      `;
+
+      card.innerHTML = html;
+
+      // Render Options
+      const optsBox = document.getElementById("opts-box");
+      curOptOrder.forEach(o => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        const isCorrectOpt = q.ans.includes(o.origKey);
+        const isPicked = selectedKeys.has(o.origKey);
+
+        if (mode === "quiz") {
+          if (answered) {
+            btn.disabled = true;
+            if (isCorrectOpt) btn.classList.add("correct");
+            else if (isPicked) btn.classList.add("wrong");
+          } else if (isPicked) {
+            btn.classList.add("selected");
+          }
+          btn.onclick = () => onOptionClick(o.origKey);
+        } else {
+          btn.disabled = true;
+          if (flashRevealed && isCorrectOpt) btn.classList.add("correct");
+        }
+
+        const keyBadge = q.type === "tf" ? (o.origKey === "A" ? "O" : "X") : o.dispKey;
+        btn.innerHTML = `<span class="opt-key">${keyBadge}</span><span>${escapeHtml(o.text)}</span>`;
+        optsBox.appendChild(btn);
+      });
+
+      // Bind actions
+      document.getElementById("btn-toggle-focus").onclick = () => {
+        const nowFocus = !isFocus(q.id);
+        markFocus(q.id, nowFocus);
+        if (nowFocus) markMastered(q.id, false);
+        saveState();
+        renderKPIs();
+        renderFilters();
+        renderCard();
+        renderSheet();
+      };
+      document.getElementById("btn-prev").onclick = () => goStep(-1);
+      document.getElementById("btn-next").onclick = () => goStep(1);
+
+      const subMulti = document.getElementById("btn-submit-multi");
+      if (subMulti) subMulti.onclick = () => submitCurrentQuiz();
+
+      const revBtn = document.getElementById("btn-flash-reveal");
+      if (revBtn) revBtn.onclick = () => { flashRevealed = true; renderCard(); };
+
+      const rFuzzy = document.getElementById("btn-rate-fuzzy");
+      if (rFuzzy) rFuzzy.onclick = () => {
+        markFocus(q.id, true);
+        markMastered(q.id, false);
+        saveState();
+        goStep(1, true);
+      };
+      const rMast = document.getElementById("btn-rate-master");
+      if (rMast) rMast.onclick = () => {
+        markMastered(q.id, true);
+        markFocus(q.id, false);
+        saveState();
+        goStep(1, true);
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function checkAnswerExact(q) {
+      if (selectedKeys.size !== q.ans.length) return false;
+      return q.ans.every(a => selectedKeys.has(a));
+    }
+
+    function onOptionClick(origKey) {
+      const q = queue[curIdx];
+      if (!q || answered) return;
+      if (q.type === "multi") {
+        if (selectedKeys.has(origKey)) selectedKeys.delete(origKey);
+        else selectedKeys.add(origKey);
+        renderCard();
+      } else {
+        selectedKeys = new Set([origKey]);
+        submitCurrentQuiz();
+      }
+    }
+
+    function submitCurrentQuiz() {
+      const q = queue[curIdx];
+      if (!q || answered || selectedKeys.size === 0) return;
+      answered = true;
+      const isRight = checkAnswerExact(q);
+      state.totalAnswered += 1;
+      if (isRight) {
+        state.totalCorrect += 1;
+        state.streak += 1;
+        markMastered(q.id, true);
+        markFocus(q.id, false);
+      } else {
+        state.streak = 0;
+        markMastered(q.id, false);
+        markFocus(q.id, true);
+      }
+      saveState();
+      renderKPIs();
+      renderFilters();
+      renderCard();
+      renderSheet();
+
+      if (isRight && state.autoNext && curIdx < queue.length - 1) {
+        autoTimer = setTimeout(() => goStep(1), 650);
+      }
+    }
+
+    function goStep(delta, allowWrapRefresh) {
+      clearTimeout(autoTimer);
+      const next = curIdx + delta;
+      if (next >= 0 && next < queue.length) {
+        curIdx = next;
+        prepareCurrentQuestion();
+        renderAll();
+      } else if (allowWrapRefresh) {
+        rebuildQueue(false);
+      }
+    }
+
+    function renderSheet() {
+      const grid = document.getElementById("sheet-grid");
+      document.getElementById("sheet-title").textContent = `🧭 答題卡網格（當前共 ${queue.length} 題，綠＝熟記、紅＝錯題/模糊）`;
+      grid.innerHTML = "";
+      queue.forEach((q, idx) => {
+        const b = document.createElement("button");
+        let cls = "sheet-item";
+        if (isFocus(q.id)) cls += " wrong";
+        else if (isMastered(q.id)) cls += " mastered";
+        if (idx === curIdx) cls += " current";
+        b.className = cls;
+        b.textContent = String(idx + 1);
+        b.title = `${q.id}｜${q.tag || ""}`;
+        b.onclick = () => {
+          curIdx = idx;
+          prepareCurrentQuestion();
+          renderCard();
+          renderSheet();
+        };
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderFilters();
+      renderCard();
+      renderSheet();
+    }
+
+    // ---- Modals & Controls ----
+    function closeModals() {
+      document.querySelectorAll(".modal-mask").forEach(m => m.classList.remove("open"));
+    }
+    document.getElementById("btn-cheat").onclick = () => document.getElementById("modal-cheat").classList.add("open");
+    document.getElementById("btn-data").onclick = () => document.getElementById("modal-data").classList.add("open");
+    document.querySelectorAll(".modal-mask").forEach(m => {
+      m.addEventListener("click", e => { if (e.target === m) closeModals(); });
+    });
+
+    document.getElementById("btn-theme").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    };
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+        prepareCurrentQuestion();
+        renderCard();
+      };
+    });
+
+    const chkShufQ = document.getElementById("chk-shuf-q");
+    const chkShufOpt = document.getElementById("chk-shuf-opt");
+    const chkAutoNext = document.getElementById("chk-auto-next");
+    chkShufQ.checked = state.shufQ;
+    chkShufOpt.checked = state.shufOpt;
+    chkAutoNext.checked = state.autoNext;
+
+    chkShufQ.onchange = () => { state.shufQ = chkShufQ.checked; saveState(); rebuildQueue(true); };
+    chkShufOpt.onchange = () => { state.shufOpt = chkShufOpt.checked; saveState(); prepareCurrentQuestion(); renderCard(); };
+    chkAutoNext.onchange = () => { state.autoNext = chkAutoNext.checked; saveState(); };
+
+    document.getElementById("sheet-toggle").onclick = () => {
+      const g = document.getElementById("sheet-grid");
+      const hidden = g.classList.toggle("hidden");
+      document.getElementById("sheet-arrow").textContent = hidden ? "▼" : "▲";
+    };
+
+    // Backup / Import / Reset
+    document.getElementById("btn-export").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mis_exam_progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    document.getElementById("file-import").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          state = Object.assign(defaultState(), obj);
+          saveState();
+          applyTheme();
+          closeModals();
+          rebuildQueue(false);
+          alert("✅ 進度導入成功！");
+        } catch (err) {
+          alert("❌ JSON 檔案格式錯誤，導入失敗！");
+        }
+      };
+      reader.readAsText(file);
+    };
+    document.getElementById("btn-reset-default").onclick = () => {
+      if (!confirm("確定重置熟記與正確率，並恢復預設 🔴 錯題/弱點池嗎？")) return;
+      const t = state.theme;
+      state = defaultState();
+      state.theme = t;
+      saveState();
+      closeModals();
+      rebuildQueue(false);
+    };
+    document.getElementById("btn-reset-all").onclick = () => {
+      if (!confirm("確定徹底清空全部記錄（包含預設錯題池）嗎？")) return;
+      const t = state.theme;
+      state = defaultState();
+      state.focus = [];
+      state.theme = t;
+      saveState();
+      closeModals();
+      rebuildQueue(false);
+    };
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "Escape") { closeModals(); return; }
+      if (document.querySelector(".modal-mask.open")) return;
+      const q = queue[curIdx];
+      if (!q) return;
+
+      if (e.key === "ArrowLeft") { e.preventDefault(); goStep(-1); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); goStep(1); return; }
+      if (e.key === " " && mode === "flash") {
+        e.preventDefault();
+        if (!flashRevealed) { flashRevealed = true; renderCard(); }
+        return;
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (mode === "quiz") {
+          if (!answered && q.type === "multi") submitCurrentQuiz();
+          else if (answered) goStep(1);
+        } else if (flashRevealed) {
+          goStep(1);
+        }
+        return;
+      }
+
+      if (mode === "quiz" && !answered) {
+        const k = e.key.toUpperCase();
+        let idx = -1;
+        if (["A", "B", "C", "D"].includes(k)) idx = LETTERS.indexOf(k);
+        else if (["1", "2", "3", "4"].includes(k)) idx = Number(k) - 1;
+        else if (q.type === "tf" && k === "O") idx = 0;
+        else if (q.type === "tf" && k === "X") idx = 1;
+        if (idx >= 0 && idx < curOptOrder.length) {
+          e.preventDefault();
+          onOptionClick(curOptOrder[idx].origKey);
+        }
+      }
+    });
+
+    // Init
+    applyTheme();
+    rebuildQueue(false);
+  </script>
+</body>
+</html>
